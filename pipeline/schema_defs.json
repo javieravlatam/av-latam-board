@@ -35,6 +35,7 @@
     },
     "CXC_CL_AGROCOMERCIAL": {
       "sheet": "Detalle Mora",
+      "sheet_aliases": ["Detalle Cartera", "Detalle", "CxC"],
       "header_row": 1,
       "required_columns": ["Rut", "Razón Social", "Vendedor", "Días Mora", "Tramo", "Total Doc"],
       "column_aliases": {

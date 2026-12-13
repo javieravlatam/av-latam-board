@@ -14,7 +14,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Panel CxC · Cobranza AV Latam 2026</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<script src="avboard_data.js?v=202611181046"></script>
+<script src="avboard_data.js?v=202611231244"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -215,9 +215,9 @@ body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-s
 
   <!-- ALERTA BANNER -->
   <div class="alerta-banner" id="av-cxc-alerta-banner">
-    <div class="alerta-icon" id="av-cxc-alerta-icon">✅</div>
+    <div class="alerta-icon" id="av-cxc-alerta-icon">🚨</div>
     <div class="alerta-text" id="av-cxc-alerta-text">
-      <strong>✅ SIN MORA CRÍTICA (+90d) en Agrocomercial.</strong> Cartera total Chile (2 entidades): <strong>CLP 80.0M</strong>. Perú +90d: <strong>USD 59.6K vencidos</strong>.
+      <strong>ALERTA — MORA +90 DÍAS ACTIVA.</strong> Chile +90d: <strong>CLP 40.0M CRÍTICO</strong> — AGRICOLA SEMINARIO LIMITADA <strong style="color:var(--red)">CLP 39.4M (112d)</strong> y 2 cuentas más. Cartera total Chile (2 entidades): <strong>CLP 242.3M</strong>. Perú +90d: <strong>USD 59.6K vencidos</strong>.
     </div>
   </div>
 
@@ -794,6 +794,9 @@ new Chart(document.getElementById('cPE'), {
 // ── DATOS CHILE
 const chileData = [
   // Corte — · generado por update_avboard.py
+  {rtc:'FRANCISCO VELASQUEZ',cliente:'AGRICOLA SEMINARIO LIMITADA',folio:'',emision:'',vencimiento:'',dias:112,tramo:'+90d',monto:39367734,estado:'Crítico',condicion:'Crédito'},
+  {rtc:'JORGE CAROCA',cliente:'AGRICOLA MARIO ALEJANDRO VIDAL NUNEZ EIRL',folio:'',emision:'',vencimiento:'',dias:104,tramo:'+90d',monto:408170,estado:'Crítico',condicion:'Crédito'},
+  {rtc:'PABLO LARATRO',cliente:'AGRICOLA SANTA ANDREA LIMITADA',folio:'',emision:'',vencimiento:'',dias:109,tramo:'+90d',monto:208250,estado:'Crítico',condicion:'Crédito'},
   {rtc:'Jorge Caroca',cliente:'GOYASERVICE SPA',folio:'',emision:'',vencimiento:'',dias:0,tramo:'0-30d',monto:4194750,estado:'Monitoreo',condicion:'Crédito'}
 ];
 

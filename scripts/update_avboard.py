@@ -732,8 +732,34 @@ def extract_cxc_chile(agro_path, avch_path):
     """Extrae y consolida CxC Chile de ambas entidades."""
 
     def read_mora(path, sheet='Detalle Mora'):
-        df = pd.read_excel(path, sheet_name=sheet, header=1)
+        """Lee hoja CxC — acepta múltiples nombres de hoja y auto-detecta fila header."""
+        import openpyxl as _opx
+        _SHEET_VARIANTS = ['Detalle Mora', 'Detalle Cartera', 'Detalle', 'CxC']
+        _wb = _opx.load_workbook(path, read_only=True, data_only=True)
+        _sheets = _wb.sheetnames
+        # Usar la hoja solicitada si existe; si no, buscar variantes conocidas
+        _target = sheet if sheet in _sheets else next(
+            (s for s in _SHEET_VARIANTS if s in _sheets), None
+        )
+        if _target is None:
+            _wb.close()
+            raise ValueError(f"No se encontró hoja CxC en {Path(path).name}. Hojas: {_sheets}")
+        if _target != sheet:
+            print(f"      ℹ Hoja '{sheet}' no encontrada — usando '{_target}' en {Path(path).name}")
+        # Auto-detectar fila de encabezado buscando la columna 'Rut'
+        _header_row = 1  # default (0-indexed para pandas)
+        _ws = _wb[_target]
+        for _i, _row in enumerate(_ws.iter_rows(min_row=1, max_row=10, values_only=True)):
+            if _row and any(str(c).strip().lower() in ('rut', 'rut.') for c in _row if c):
+                _header_row = _i  # pandas header= es 0-indexed
+                break
+        _wb.close()
+        df = pd.read_excel(path, sheet_name=_target, header=_header_row)
         df.columns = [str(c).strip() for c in df.columns]
+        # Normalizar alias de columna Rut
+        for _alias in ['RUT', 'Rut.', 'rut']:
+            if _alias in df.columns and 'Rut' not in df.columns:
+                df = df.rename(columns={_alias: 'Rut'})
         df = df[df['Rut'].notna()].copy()
         df['Total Doc'] = pd.to_numeric(df['Total Doc'], errors='coerce').fillna(0)
         df['Días Mora'] = pd.to_numeric(df['Días Mora'], errors='coerce').fillna(0)
@@ -3349,10 +3375,15 @@ def validate_schema_before_parse(filepath: Path, tipo: str) -> bool:
 
     sheet_names = wb.sheetnames
 
-    # Validar sheet requerida
+    # Validar sheet requerida (con aliases opcionales)
     required_sheet = schema.get("sheet")
     if required_sheet:
-        match = next((s for s in sheet_names if s.upper() == required_sheet.upper()), None)
+        _sheet_candidates = [required_sheet] + schema.get("sheet_aliases", [])
+        match = next(
+            (s for s in sheet_names
+             if any(s.upper() == c.upper() for c in _sheet_candidates)),
+            None
+        )
         if not match:
             print(f"   ❌ ERROR_SCHEMA [{tipo}] {filepath.name}")
             print(f"      Sheet requerida: '{required_sheet}'")
