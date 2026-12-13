@@ -3507,3 +3507,14 @@ CxC +90d total: CLP 3,650,208
 
 CxC +90d total: CLP 39,984,154
 ---
+
+## ⚠ Alertas Activas — 2026-12-13 11:56
+
+| Cliente | Monto CLP | Días | RTC |
+|---------|-----------|------|-----|
+| AGRICOLA SEMINARIO LIMITADA | 39,367,734 | 112d | FRANCISCO VELASQUEZ |
+| AGRICOLA MARIO ALEJANDRO VIDAL NUNEZ EIRL | 408,170 | 104d | JORGE CAROCA |
+| AGRICOLA SANTA ANDREA LIMITADA | 208,250 | 109d | PABLO LARATRO |
+
+CxC +90d total: CLP 39,984,154
+---

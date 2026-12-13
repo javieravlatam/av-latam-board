@@ -1,6 +1,6 @@
 /* avboard_clientes.js
  * Motor de datos consolidado · Panel Clientes AV Latam 2026
- * Generado: 2026-11-23 | Corte: Chile 17/11/2026 · CxC 19/11/2026
+ * Generado: 2026-12-13 | Corte: Chile 17/11/2026 · CxC 19/11/2026
  * GENERADO AUTOMÁTICAMENTE — scripts/update_avboard.py
  *
  * Clientes Chile: 218 · YTD CLP 853,333,167

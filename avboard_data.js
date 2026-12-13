@@ -11,32 +11,32 @@
  * Cortes:
  *   Chile ventas → 17/11/2026
  *   Chile CxC    → 19/11/2026 (2 entidades)
- *   Perú ventas  → 19/11/2026
+ *   Perú ventas  → 11/12/2026
  *   Perú CxC     → 27/10/2026
  *
- * Actualizado: 2026-11-23
+ * Actualizado: 2026-12-13
  */
 
 var AVBOARD = (function() {
 
   var meta = {
-    version:      '2026-11-23',
+    version:      '2026-12-13',
     tc_clp_usd:   950.0,
     meta_mn:      0.25,
     cortes: {
       chile_ventas: '17/11/2026',
       chile_cxc:    '19/11/2026',
-      peru_ventas:  '19/11/2026',
+      peru_ventas:  '11/12/2026',
       peru_cxc:     '27/10/2026'
     },
     meses: ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"]
   };
 
   var grupo = {
-    ytd_usd:      1661867,
-    ytd_clp:      1578774067,
+    ytd_usd:      1701377,
+    ytd_clp:      1616308567,
     chile_ytd_usd: 898245,
-    peru_ytd_usd:  763622,
+    peru_ytd_usd:  803132,
     rtc_activos:  12,
     mn_chile:     0.179,
     mn_peru:      null,
@@ -249,23 +249,23 @@ var AVBOARD = (function() {
   };
 
   var peru_ventas = {
-    ytd_5m:       763622,
+    ytd_5m:       803132,
     ytd_4m:       307470,
-    mayo_parcial: 26555,
+    mayo_parcial: 12860,
     ppto_anual:   1210600,
     ppto_4m:      247291,
-    ppto_5m:      1100600,
-    ppto_mes_label: 'Nov',
+    ppto_5m:      1210600,
+    ppto_mes_label: 'Dic',
     cumplimiento_4m: 1.2434,
-    cumplimiento_5m: 0.6938,
-    mensual_real:      [90672, 43016, 87967, 85815, 96473, 51180, 34646, 65806, 82736, 98755, 26555, 0],
+    cumplimiento_5m: 0.6634,
+    mensual_real:      [90672, 43016, 87967, 85815, 96473, 51180, 34646, 65806, 82736, 98755, 53205, 12860],
     mensual_real_2025: [59128.76, 36687.0, 70947.9, 42486.1, 24250.0, 27780.4, 48123.4, 52993.1, 0, 120639.3, 82518.95, 54009.38],
     mensual_ppto:      [51669, 60148, 27946, 107528, 78467, 103476, 98366, 84000, 178000, 153000, 158000, 110000],
     por_vendedor: {
       aguirre: {
         nombre: "Lizbeth Aguirre",
-        ytd:    291434,
-        mayo:   17045
+        ytd:    323864,
+        mayo:   12000
       },
       atalaya: {
         nombre: "Omar Atalaya",
@@ -274,8 +274,8 @@ var AVBOARD = (function() {
       },
       caroca: {
         nombre: "Jorge Caroca",
-        ytd:    151508,
-        mayo:   8190
+        ytd:    153048,
+        mayo:   0
       },
       diaz: {
         nombre: "Susan Diaz",
@@ -299,8 +299,8 @@ var AVBOARD = (function() {
       },
       valladares: {
         nombre: "Patricia Valladares",
-        ytd:    25165,
-        mayo:   1320
+        ytd:    30705,
+        mayo:   860
       }
     },
     rtc_ppto_anual: {
@@ -326,31 +326,31 @@ var AVBOARD = (function() {
       valladares: [0.0, 220.8, 5309.8, 4823.0, 5153.0, 10319.4, 10000.0, 10003.5, 10000.0, 15027.0, 10001.0, 10000.0]
     },
     rtc_mensual_real: {
-      aguirre: [0, 13884, 28681, 13447, 49431, 11404, 6638, 53346, 39320, 58238, 17045, 0],
+      aguirre: [0, 13884, 28681, 13447, 49431, 11404, 6638, 53346, 39320, 58238, 37475, 12000],
       atalaya: [29881, 8108, 20000, 6600, 8400, 12600, 0, 4200, 0, 0, 0, 0],
-      caroca: [20440, 4836, 0, 22401, 12314, 5096, 2687, 2160, 34276, 39107, 8190, 0],
+      caroca: [20440, 4836, 0, 22401, 12314, 5096, 2687, 2160, 34276, 39107, 9730, 0],
       diaz: [0, 0, 0, 6300, 2600, 8320, 240, 4400, 4940, 0, 0, 0],
       gonzales: [600, 0, 96, 0, 0, 6720, 8146, 0, 0, 0, 0, 0],
       infante: [39751, 16188, 38190, 36867, 22328, 0, 5840, 0, 0, 0, 0, 0],
       martha: [0, 0, 0, 0, 0, 0, 0, 0, 4200, 0, 0, 0],
-      valladares: [0, 0, 1000, 200, 1400, 7040, 11095, 1700, 0, 1410, 1320, 0]
+      valladares: [0, 0, 1000, 200, 1400, 7040, 11095, 1700, 0, 1410, 6000, 860]
     },
     iec: {
-      total:      1.0131,
-      aguirre:    0.9425,
+      total:      1.0511,
+      aguirre:    1.0405,
       infante:    1.2753,
       atalaya:    0.9818,
-      valladares: 0.8647,
+      valladares: 0.8682,
       gonzales:   1.0504,
       navarro:    1.1647,
       diaz:       0.8555,
-      vne_total:  377763.96,
-      vpt_total:  372876.8,
+      vne_total:  414491.96,
+      vpt_total:  394326.8,
       impacto_potencial_usd: 4000
     },
     mn_real:  null,
     mn_meta:  0.250,
-    rtc_prod_vendedor: {"infante": {"AV SILFORTE": 42372.0, "AV PLUS MICRO MIX": 3149.0, "AV PLUS ZINC MANGANESO": 480.0, "REGALIA MAX": 18240.0, "AV CYTO PRIME": 5434.0, "AV ROOT MAX": 27533.5, "AV PLUS MAGNESIO": 6208.6, "AV AMIN": 985.0, "AV ALGAP 30": 1232.0, "REGALIA": 7840.0, "AV PLUS ZINC": 3150.0, "AV MOVE": 5757.5}, "aguirre": {"AV PLUS MAGNESIO": 14165.2, "AV ALGAP 30": 6400.0, "REGALIA": 1872.0, "AV PLUS NUTRI MIX": 17.0, "AV PLUS CALCIO": 1126.4, "REGALIA MAX": 8290.0, "REGALIA MAXX": 90856.0, "AV SILFORTE": 70427.0, "AV HUMIC ROOT": 36840.0, "AV PLUS BORO": 1150.0, "AV ROOT MAX": 10520.0, "AV PLUS MICRO MIX": 850.0, "AV ZINC": 2250.0, "TS AV MAX FULVIC": 600.0, "AV BIOSOLARIS": 3550.0, "LST AV SILFORTE": 810.0, "SILFORTE": 2840.0, "AV MAX FULVIC 45%": 1716.0, "AV SIFORTE": 2200.0, "AV AMIN SUGAR": 595.0, "BODEN ENERGY": 2100.0, "AV BALANCE": 14.76}, "navarro": {"AV SILFORTE": 4200.0, "AV ALGAP 30": 560.0, "REGALIA MAX": 760.0, "AV MAX FULVIC 45%": 1400.0, "AV ROOT MAX": 7700.0}, "atalaya": {"AV SILFORTE": 64030.0, "REGALIA MAX": 25214.0}, "gonzales": {"AV AMIN": 600.0, "AV SILFORTE": 6816.0, "REGALIA MAXX": 8145.64}, "valladares": {"AV SILFORTE": 18160.0, "AV AMIN SUGAR": 200.0, "AV PLUS HIERRO": 1425.0, "AV ALGAP 30": 1400.0, "LST AV AMIN": 500.0, "HUMIC ROOT. 40 LTS AV MAGENSIO": 600.0}, "diaz": {"AV BIOSOLARIS": 22160.0, "AV SILFORTE": 4640.0}, "martha": {"SILFORTE": 4200.0}, "geldres": {"AV SIL FORTE - 20LTS": 3285.0, "AV SILFORTE -": 91.25, "AV PLUS MAGNESIO": 800.0, "ECKLOMOON": 7080.0, "ULTIMATE MAGNESIO": 2140.0, "ALGAEPRO": 1000.0, "NAMINPRO": 1687.4, "N- AMIN PRO": 660.0, "ALGA E PRO": 9690.0}, "caroca": {"AV SIL FORTE - 20LTS": 3285.0, "AV SILFORTE -": 91.25, "AV PLUS MAGNESIO": 800.0, "ECKLOMOON": 7080.0, "ULTIMATE MAGNESIO": 2140.0, "ALGAEPRO": 1000.0, "NAMINPRO": 1687.4, "N- AMIN PRO": 660.0, "ALGA E PRO": 9690.0}}
+    rtc_prod_vendedor: {"infante": {"AV SILFORTE": 42372.0, "AV PLUS MICRO MIX": 3149.0, "AV PLUS ZINC MANGANESO": 480.0, "REGALIA MAX": 18240.0, "AV CYTO PRIME": 5434.0, "AV ROOT MAX": 27533.5, "AV PLUS MAGNESIO": 6208.6, "AV AMIN": 985.0, "AV ALGAP 30": 1232.0, "REGALIA": 7840.0, "AV PLUS ZINC": 3150.0, "AV MOVE": 5757.5}, "aguirre": {"AV PLUS MAGNESIO": 14633.2, "AV ALGAP 30": 6400.0, "REGALIA": 1872.0, "AV PLUS NUTRI MIX": 17.0, "AV PLUS CALCIO": 1126.4, "REGALIA MAX": 8290.0, "REGALIA MAXX": 90856.0, "AV SILFORTE": 82427.0, "AV HUMIC ROOT": 54840.0, "AV PLUS BORO": 1150.0, "AV ROOT MAX": 11720.0, "AV PLUS MICRO MIX": 850.0, "AV ZINC": 2250.0, "TS AV MAX FULVIC": 600.0, "AV BIOSOLARIS": 3550.0, "LST AV SILFORTE": 810.0, "SILFORTE": 2840.0, "AV MAX FULVIC 45%": 1716.0, "AV SIFORTE": 2200.0, "AV AMIN SUGAR": 595.0, "BODEN ENERGY": 2100.0, "AV BALANCE": 14.76}, "navarro": {"AV SILFORTE": 4200.0, "AV ALGAP 30": 560.0, "REGALIA MAX": 760.0, "AV MAX FULVIC 45%": 1400.0, "AV ROOT MAX": 7700.0}, "atalaya": {"AV SILFORTE": 64030.0, "REGALIA MAX": 25214.0}, "gonzales": {"AV AMIN": 600.0, "AV SILFORTE": 6816.0, "REGALIA MAXX": 8145.64}, "valladares": {"AV SILFORTE": 22360.0, "AV AMIN SUGAR": 200.0, "AV PLUS HIERRO": 1425.0, "AV ALGAP 30": 1560.0, "LST AV AMIN": 500.0, "HUMIC ROOT. 40 LTS AV MAGENSIO": 600.0, "AV ALGAP": 480.0, "AV AMIN": 700.0}, "diaz": {"AV BIOSOLARIS": 22160.0, "AV SILFORTE": 4640.0}, "martha": {"SILFORTE": 4200.0}, "geldres": {"AV SIL FORTE - 20LTS": 3285.0, "AV SILFORTE -": 91.25, "AV PLUS MAGNESIO": 800.0, "ECKLOMOON": 7080.0, "ULTIMATE MAGNESIO": 2140.0, "ALGAEPRO": 1000.0, "NAMINPRO": 1687.4, "N- AMIN PRO": 660.0, "ALGA E PRO": 9690.0, "BODEN ENERGY": 1540.0}, "caroca": {"AV SIL FORTE - 20LTS": 3285.0, "AV SILFORTE -": 91.25, "AV PLUS MAGNESIO": 800.0, "ECKLOMOON": 7080.0, "ULTIMATE MAGNESIO": 2140.0, "ALGAEPRO": 1000.0, "NAMINPRO": 1687.4, "N- AMIN PRO": 660.0, "ALGA E PRO": 9690.0, "BODEN ENERGY": 1540.0}}
   };
 
   var peru_cxc = {
@@ -1629,16 +1629,16 @@ var AVBOARD = (function() {
     { pais:"CL", producto:"AV BIO MYCOFORCE", formato:"250 GR", ventas:38000, cantidad:1.0, precio_uni_prom:38000.0, costo_unidad:null, costo_total:null, margen_total:null, margen_pct:null, piso:null, clasif:null, estado:"SIN_COSTO" },
     { pais:"CL", producto:"AV ALGAP 30", formato:"1000 L", ventas:6800000, cantidad:2000.0, precio_uni_prom:3400.0, costo_unidad:null, costo_total:null, margen_total:null, margen_pct:null, piso:3000, clasif:"nan", estado:"SIN_COSTO" },
     { pais:"CL", producto:"AV PLUS POTASIO", formato:"200 L", ventas:550000, cantidad:200.0, precio_uni_prom:2750.0, costo_unidad:null, costo_total:null, margen_total:null, margen_pct:null, piso:2500, clasif:"nan", estado:"SIN_COSTO" },
-    { pais:"PE", producto:"AV SILFORTE", formato:"200 L (tier)", ventas:110085.0, cantidad:8978.0, precio_uni_prom:12.2616, costo_unidad:null, costo_total:null, margen_total:null, margen_pct:null, piso:12.0, clasif:"nan", estado:"SIN_COSTO" },
-    { pais:"PE", producto:"AV ALGAP 30", formato:"20 L (tier)", ventas:960.0, cantidad:100.0, precio_uni_prom:9.6, costo_unidad:null, costo_total:null, margen_total:null, margen_pct:null, piso:10.0, clasif:"nan", estado:"SIN_COSTO" },
+    { pais:"PE", producto:"AV SILFORTE", formato:"200 L (tier)", ventas:126285.0, cantidad:10358.0, precio_uni_prom:12.192, costo_unidad:null, costo_total:null, margen_total:null, margen_pct:null, piso:12.0, clasif:"nan", estado:"SIN_COSTO" },
+    { pais:"PE", producto:"AV ALGAP 30", formato:"20 L (tier)", ventas:1120.0, cantidad:120.0, precio_uni_prom:9.3333, costo_unidad:null, costo_total:null, margen_total:null, margen_pct:null, piso:10.0, clasif:"nan", estado:"SIN_COSTO" },
     { pais:"PE", producto:"AV PLUS MICRO MIX", formato:"1000 L (tier)", ventas:3149.0, cantidad:470.0, precio_uni_prom:6.7, costo_unidad:null, costo_total:null, margen_total:null, margen_pct:null, piso:4.5, clasif:"nan", estado:"SIN_COSTO" },
     { pais:"PE", producto:"REGALIA MAX", formato:"?", ventas:52504.0, cantidad:1576.0, precio_uni_prom:33.3147, costo_unidad:null, costo_total:null, margen_total:null, margen_pct:null, piso:null, clasif:null, estado:"SIN_COSTO" },
     { pais:"PE", producto:"AV MAX FULVIC 45%", formato:"1000 L (tier)", ventas:2752.0, cantidad:1020.0, precio_uni_prom:2.698, costo_unidad:null, costo_total:null, margen_total:null, margen_pct:null, piso:2.2, clasif:"nan", estado:"SIN_COSTO" },
     { pais:"PE", producto:"AV PLUS ZINC MANGANESO", formato:"20 L (tier)", ventas:480.0, cantidad:80.0, precio_uni_prom:6.0, costo_unidad:null, costo_total:null, margen_total:null, margen_pct:null, piso:5.8, clasif:"nan", estado:"SIN_COSTO" },
     { pais:"PE", producto:"AV SILFORTE", formato:"1000 L (tier)", ventas:94884.0, cantidad:8800.0, precio_uni_prom:10.7823, costo_unidad:null, costo_total:null, margen_total:null, margen_pct:null, piso:10.0, clasif:"nan", estado:"SIN_COSTO" },
-    { pais:"PE", producto:"AV AMIN", formato:"200 L (tier)", ventas:1265.0, cantidad:170.0, precio_uni_prom:7.4412, costo_unidad:null, costo_total:null, margen_total:null, margen_pct:null, piso:3.5, clasif:"nan", estado:"SIN_COSTO" },
-    { pais:"PE", producto:"AV ROOT MAX", formato:"200 L (tier)", ventas:25477.5, cantidad:1835.0, precio_uni_prom:13.8842, costo_unidad:null, costo_total:null, margen_total:null, margen_pct:null, piso:12.0, clasif:"nan", estado:"SIN_COSTO" },
-    { pais:"PE", producto:"AV PLUS MAGNESIO", formato:"200 L (tier)", ventas:12398.0, cantidad:2740.0, precio_uni_prom:4.5248, costo_unidad:null, costo_total:null, margen_total:null, margen_pct:null, piso:5.0, clasif:"nan", estado:"SIN_COSTO" },
+    { pais:"PE", producto:"AV AMIN", formato:"200 L (tier)", ventas:1965.0, cantidad:310.0, precio_uni_prom:6.3387, costo_unidad:null, costo_total:null, margen_total:null, margen_pct:null, piso:3.5, clasif:"nan", estado:"SIN_COSTO" },
+    { pais:"PE", producto:"AV ROOT MAX", formato:"200 L (tier)", ventas:26677.5, cantidad:1935.0, precio_uni_prom:13.7868, costo_unidad:null, costo_total:null, margen_total:null, margen_pct:null, piso:12.0, clasif:"nan", estado:"SIN_COSTO" },
+    { pais:"PE", producto:"AV PLUS MAGNESIO", formato:"200 L (tier)", ventas:12866.0, cantidad:2840.0, precio_uni_prom:4.5303, costo_unidad:null, costo_total:null, margen_total:null, margen_pct:null, piso:5.0, clasif:"nan", estado:"SIN_COSTO" },
     { pais:"PE", producto:"REGALIA", formato:"?", ventas:9712.0, cantidad:244.0, precio_uni_prom:39.8033, costo_unidad:null, costo_total:null, margen_total:null, margen_pct:null, piso:null, clasif:null, estado:"SIN_COSTO" },
     { pais:"PE", producto:"AV CYTO PRIME", formato:"200 L (tier)", ventas:4693.0, cantidad:247.0, precio_uni_prom:19.0, costo_unidad:null, costo_total:null, margen_total:null, margen_pct:null, piso:17.0, clasif:"nan", estado:"SIN_COSTO" },
     { pais:"PE", producto:"AV CYTO PRIME", formato:"20 L (tier)", ventas:741.0, cantidad:39.0, precio_uni_prom:19.0, costo_unidad:null, costo_total:null, margen_total:null, margen_pct:null, piso:19.0, clasif:"nan", estado:"SIN_COSTO" },
@@ -1676,14 +1676,15 @@ var AVBOARD = (function() {
     { pais:"PE", producto:"ALGA E PRO", formato:"?", ventas:9690.0, cantidad:1560.0, precio_uni_prom:6.2115, costo_unidad:null, costo_total:null, margen_total:null, margen_pct:null, piso:null, clasif:null, estado:"SIN_COSTO" },
     { pais:"PE", producto:"SILFORTE", formato:"?", ventas:7040.0, cantidad:620.0, precio_uni_prom:11.3548, costo_unidad:null, costo_total:null, margen_total:null, margen_pct:null, piso:null, clasif:null, estado:"SIN_COSTO" },
     { pais:"PE", producto:"TS AV MAX FULVIC", formato:"?", ventas:600.0, cantidad:200.0, precio_uni_prom:3.0, costo_unidad:null, costo_total:null, margen_total:null, margen_pct:null, piso:null, clasif:null, estado:"SIN_COSTO" },
-    { pais:"PE", producto:"AV HUMIC ROOT", formato:"1000 L (tier)", ventas:36000.0, cantidad:20000.0, precio_uni_prom:1.8, costo_unidad:null, costo_total:null, margen_total:null, margen_pct:null, piso:2.5, clasif:"nan", estado:"SIN_COSTO" },
+    { pais:"PE", producto:"AV HUMIC ROOT", formato:"1000 L (tier)", ventas:54000.0, cantidad:21000.0, precio_uni_prom:2.5714, costo_unidad:null, costo_total:null, margen_total:null, margen_pct:null, piso:2.5, clasif:"nan", estado:"SIN_COSTO" },
     { pais:"PE", producto:"LST AV SILFORTE", formato:"?", ventas:810.0, cantidad:60.0, precio_uni_prom:13.5, costo_unidad:null, costo_total:null, margen_total:null, margen_pct:null, piso:null, clasif:null, estado:"SIN_COSTO" },
     { pais:"PE", producto:"AV SIFORTE", formato:"?", ventas:2200.0, cantidad:200.0, precio_uni_prom:11.0, costo_unidad:null, costo_total:null, margen_total:null, margen_pct:null, piso:null, clasif:null, estado:"SIN_COSTO" },
     { pais:"PE", producto:"AV AMIN SUGAR", formato:"200 L (tier)", ventas:595.0, cantidad:70.0, precio_uni_prom:8.5, costo_unidad:null, costo_total:null, margen_total:null, margen_pct:null, piso:6.0, clasif:"nan", estado:"SIN_COSTO" },
     { pais:"PE", producto:"AV MAX FULVIC 45%", formato:"200 L (tier)", ventas:364.0, cantidad:140.0, precio_uni_prom:2.6, costo_unidad:null, costo_total:null, margen_total:null, margen_pct:null, piso:2.5, clasif:"nan", estado:"SIN_COSTO" },
-    { pais:"PE", producto:"BODEN ENERGY", formato:"?", ventas:2100.0, cantidad:300.0, precio_uni_prom:7.0, costo_unidad:null, costo_total:null, margen_total:null, margen_pct:null, piso:null, clasif:null, estado:"SIN_COSTO" },
+    { pais:"PE", producto:"BODEN ENERGY", formato:"?", ventas:3640.0, cantidad:520.0, precio_uni_prom:7.0, costo_unidad:null, costo_total:null, margen_total:null, margen_pct:null, piso:null, clasif:null, estado:"SIN_COSTO" },
     { pais:"PE", producto:"HUMIC ROOT. 40 LTS AV MAGENSIO", formato:"?", ventas:600.0, cantidad:120.0, precio_uni_prom:5.0, costo_unidad:null, costo_total:null, margen_total:null, margen_pct:null, piso:null, clasif:null, estado:"SIN_COSTO" },
-    { pais:"PE", producto:"AV BALANCE", formato:"1 L (tier)", ventas:14.76, cantidad:1.0, precio_uni_prom:14.76, costo_unidad:null, costo_total:null, margen_total:null, margen_pct:null, piso:15.0, clasif:"nan", estado:"SIN_COSTO" }
+    { pais:"PE", producto:"AV BALANCE", formato:"1 L (tier)", ventas:14.76, cantidad:1.0, precio_uni_prom:14.76, costo_unidad:null, costo_total:null, margen_total:null, margen_pct:null, piso:15.0, clasif:"nan", estado:"SIN_COSTO" },
+    { pais:"PE", producto:"AV ALGAP", formato:"?", ventas:480.0, cantidad:60.0, precio_uni_prom:8.0, costo_unidad:null, costo_total:null, margen_total:null, margen_pct:null, piso:null, clasif:null, estado:"SIN_COSTO" }
   ];
 
   var rentabilidad = {
@@ -1693,7 +1694,7 @@ var AVBOARD = (function() {
     skus_bajo_piso_chile: 0,
     skus_bajo_piso_peru:   0,
     skus_sin_costo_chile: 190,
-    skus_sin_costo_peru:   55
+    skus_sin_costo_peru:   56
   };
 
   return {
