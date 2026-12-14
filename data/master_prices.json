@@ -1,9 +1,9 @@
 {
   "_meta": {
-    "version": "2026-12-13",
+    "version": "2026-12-14",
     "fuente": "nuevo libro base AV 2026.xlsx",
     "fecha_fuente": "2026-10-19 12:45:18",
-    "generado": "2026-12-13 11:53:13",
+    "generado": "2026-12-14 09:53:58",
     "generado_por": "build_master_dataset.py",
     "total_productos": 246,
     "total_cl": 142,
