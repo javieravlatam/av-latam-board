@@ -1,6 +1,6 @@
 /**
  * SIC-AV — sic_tx_pe.js  (datos históricos Perú)
- * Auto-generado — 2026-12-14 10:20 | NO EDITAR MANUALMENTE
+ * Auto-generado — 2026-12-14 18:06 | NO EDITAR MANUALMENTE
  * Fuente: update_avboard.py | corte 11/12/2026
  */
 (function(global){

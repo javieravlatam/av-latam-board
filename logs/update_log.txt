@@ -4068,3 +4068,28 @@ ACCIONES:
   · Cache-busting ?v=202612141019 sincronizado en 17 paneles HTML
 VALIDACIÓN JS: ✅ OK
 ======================================================================
+
+======================================================================
+CORTE: 2026-12-14 18:05
+ARCHIVOS PROCESADOS:
+  - Libro Ventas AGLM al 13-12-2026 - corregido.xlsx
+  - AGROVECA PERU -  VENTAS  AL 11.12.2026.xlsx
+  - Cuentas Cobrar Agrocomercial 19-11-26...xlsx
+  - AGROVECA - AV LATAM - CUENTAS POR COBRAR AL 20..10.2026.xlsx
+  - AGROVECA PERU- AV LATAM - CUENTAS POR COBRAR AL 27..10.2026.xlsx
+  - nuevo libro base AV 2026.xlsx
+  - nuevo libro base AV 2026.xlsx
+  - nuevo libro base AV 2026.xlsx
+ACCIONES:
+  · avboard_data.js generado · corte 13/12/2026
+  · avboard_clientes.js regenerado · 227 clientes CL
+  · Panel_IEC TX_CL · 2918 transacciones
+  · Panel_IEC TX_PE · 243 transacciones
+  · sic_tx_pe.js generado · 243 tx · corte 11/12/2026
+  · IEC Chile 106.8% · BP CLP 200,826,556
+  · IEC Perú 105.1% (Fase 7)
+  · CxC Chile CLP 242,267,762 · +90d CLP 39,984,154
+  · Módulo Productos: 281 SKUs · 0 margen negativo · 248 sin costo
+  · Cache-busting ?v=202612141805 sincronizado en 17 paneles HTML
+VALIDACIÓN JS: ✅ OK
+======================================================================

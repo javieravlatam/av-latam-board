@@ -698,7 +698,7 @@ tbody td { padding: 12px 16px; font-size: 12px; }
         <div class="kpi-card">
           <div class="kpi-label">CxC Total Perú</div>
           <div class="kpi-value blue" id="r-pe-total2">—</div>
-          <div class="kpi-sub">USD · corte 01/09/2026</div>
+          <div class="kpi-sub" id="r-pe-total2-corte">USD · corte —</div>
         </div>
         <div class="kpi-card amber">
           <div class="kpi-label">Vencida Perú</div>
@@ -891,7 +891,7 @@ tbody td { padding: 12px 16px; font-size: 12px; }
       <!-- CxC por RTC concentración -->
       <div class="sec-label">Concentración CxC Chile · Por RTC</div>
       <div class="ex-table-wrap">
-        <div class="ex-table-header">Exposición cartera por vendedor <span>Chile · corte 12/08/2026</span></div>
+        <div class="ex-table-header">Exposición cartera por vendedor <span id="r-rtc-corte2">Chile · corte —</span></div>
         <table>
           <thead><tr>
             <th>RTC</th><th>CxC Total (CLP)</th><th>% Cartera</th><th>Vencida</th><th>+90d</th><th>Riesgo</th>
@@ -1165,8 +1165,8 @@ tbody td { padding: 12px 16px; font-size: 12px; }
 <!-- ═══════════════════════════════════════════════
      DATA LAYERS
 ═══════════════════════════════════════════════ -->
-<script src="avboard_data.js?v=202612141019"></script>
-<script src="avboard_clientes.js?v=202612141019"></script>
+<script src="avboard_data.js?v=202612141805"></script>
+<script src="avboard_clientes.js?v=202612141805"></script>
 
 <!-- ═══════════════════════════════════════════════
      AUTH LOGIC
@@ -1652,6 +1652,8 @@ function initDashboard() {
   // Perú CxC
   if (pc) {
     set('r-pe-total2',   fUsd(pc.total));
+    set('r-pe-total2-corte', 'USD · corte ' + D.meta.cortes.peru_cxc);
+    set('r-rtc-corte2', 'Chile · corte ' + D.meta.cortes.chile_cxc);
     set('r-pe-venc',     fUsd(pc.vencida||0));
     set('r-pe-venc-pct', fPct((pc.vencida||0)/pc.total) + ' del total');
     set('r-pe-90',       pc.tramos ? fUsd(pc.tramos.t90||0) : 'USD —');
@@ -1923,7 +1925,7 @@ function initDashboard() {
 <script src="assets_logo.js"></script>
 <script>(function(){var el=document.querySelector('.av-logo-img');if(el)el.src=AV_LOGO_DATA_URL;})()</script>
 
-<script src="sku_catalog.js?v=202612141019"></script>
+<script src="sku_catalog.js?v=202612141805"></script>
 <script>
 /* ══════════════════════════════════════════════════
    MÓDULO ML FORECAST · Executive Intelligence 2026
@@ -1955,10 +1957,21 @@ function initDashboard() {
     return {a: (swy - b*swx)/sw, b: b};
   }
 
-  // CAGR YoY real por país: compara 2026 YTD vs mismos meses 2025
-  function computeYoYCAGR(m25arr, m26arr, scale) {
+  // Meses COMPLETOS con datos: excluye el último mes si el corte cae antes del día 26 (mes parcial)
+  function fullMonths(arr, corte) {
+    var n = (arr||[]).filter(function(v){return v>0;}).length;
+    var m = /(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(corte||'');
+    if (m && n > 0 && parseInt(m[2],10) === n && parseInt(m[1],10) < 26) n -= 1;
+    return n;
+  }
+  function corteOf(k) {
+    return (typeof AVBOARD !== 'undefined' && AVBOARD.meta && AVBOARD.meta.cortes) ? AVBOARD.meta.cortes[k] : '';
+  }
+
+  // CAGR YoY real por país: compara 2026 YTD vs mismos meses 2025 (solo meses completos)
+  function computeYoYCAGR(m25arr, m26arr, scale, corte) {
     scale = scale || 1;
-    var n = m26arr.filter(function(v){return v>0;}).length;
+    var n = fullMonths(m26arr, corte);
     if (n < 3) return null;
     var ytd25 = m25arr.slice(0,n).reduce(function(a,v){return a+(v||0)*scale;},0);
     var ytd26 = m26arr.slice(0,n).reduce(function(a,v){return a+(v||0)*scale;},0);
@@ -2020,7 +2033,7 @@ function initDashboard() {
 
     // Leer TC desde AVBOARD
     if (typeof AVBOARD !== 'undefined' && AVBOARD.chile) {
-      ML.tc = AVBOARD.chile.tc_clp_usd || 950;
+      ML.tc = (AVBOARD.meta && AVBOARD.meta.tc_clp_usd) || AVBOARD.chile.tc_clp_usd || 950;
     }
 
     // Poblar selector de productos
@@ -2074,8 +2087,8 @@ function initDashboard() {
         var pev = (AVBOARD.peru  && AVBOARD.peru.ventas)  ? AVBOARD.peru.ventas  : null;
 
         // 1) YoY real por país (mismos meses 2025 vs 2026)
-        var yoyCL = clv ? computeYoYCAGR(clv.mensual_real_2025||[], clv.mensual_real||[], 1) : null;
-        var yoyPE = pev ? computeYoYCAGR(pev.mensual_real_2025||[], pev.mensual_real||[], ML.tc) : null;
+        var yoyCL = clv ? computeYoYCAGR(clv.mensual_real_2025||[], clv.mensual_real||[], 1, corteOf('chile_ventas')) : null;
+        var yoyPE = pev ? computeYoYCAGR(pev.mensual_real_2025||[], pev.mensual_real||[], ML.tc, corteOf('peru_ventas')) : null;
 
         // 2) Regresión ponderada sobre serie completa (meses recientes pesan más)
         var buildSeries = function(ventas, scale) {
@@ -2153,13 +2166,13 @@ function initDashboard() {
       var ytdCL = 0, ytdPE_clp = 0, nCL = 0, nPE = 0;
       if (AVBOARD.chile && AVBOARD.chile.ventas) {
         var m26cl = AVBOARD.chile.ventas.mensual_real || [];
-        nCL  = m26cl.filter(function(v){return v>0;}).length || 1;
-        ytdCL = m26cl.reduce(function(a,v){return a+v;},0);
+        nCL  = fullMonths(m26cl, corteOf('chile_ventas')) || 1;
+        ytdCL = m26cl.slice(0,nCL).reduce(function(a,v){return a+v;},0);
       }
       if (AVBOARD.peru && AVBOARD.peru.ventas) {
         var m26pe = AVBOARD.peru.ventas.mensual_real || [];
-        nPE  = m26pe.filter(function(v){return v>0;}).length || 1;
-        ytdPE_clp = m26pe.reduce(function(a,v){return a+v;},0) * ML.tc;
+        nPE  = fullMonths(m26pe, corteOf('peru_ventas')) || 1;
+        ytdPE_clp = m26pe.slice(0,nPE).reduce(function(a,v){return a+v;},0) * ML.tc;
       }
       // Guardar bases por país para proyección LATAM aditiva
       ML._baseCL = nCL > 0 ? (ytdCL / nCL) * 12 : 0;
