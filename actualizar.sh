@@ -12,6 +12,23 @@ export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$PAT
 REPO_DIR="$(cd "$(dirname "$0")" && pwd)"
 cd "$REPO_DIR"
 
+# ── Registro de cada corrida (para ver errores aunque la ventana se cierre) ──
+mkdir -p "$REPO_DIR/logs"
+LOGFILE="$REPO_DIR/logs/automator_ultima_corrida.txt"
+if [ -z "$AVB_LOGGING" ]; then
+  export AVB_LOGGING=1
+  "$0" "$@" 2>&1 | tee "$LOGFILE"
+  exit ${PIPESTATUS[0]}
+fi
+
+fallar() {
+  echo ""
+  echo "❌ FALLÓ: $1"
+  echo "   Detalle completo en logs/automator_ultima_corrida.txt"
+  osascript -e "display notification \"$1\" with title \"AVBOARD: ERROR\" sound name \"Basso\"" 2>/dev/null || true
+  exit 1
+}
+
 # ── Limpiar locks de git (evita fallos silenciosos en commit) ──
 # Mata cualquier proceso git colgado antes de limpiar los locks
 pkill -f "git commit" 2>/dev/null || true
@@ -37,6 +54,7 @@ if ! command -v git &>/dev/null; then
   exit 1
 fi
 
+python3 -c "import pandas, numpy, openpyxl" 2>/dev/null || fallar "Faltan librerías Python. Ejecuta: pip3 install -r requirements.txt"
 echo "🐍 Python: $(python3 --version)"
 echo "📁 Repo:   $REPO_DIR"
 echo ""
@@ -49,7 +67,7 @@ echo ""
 
 # ── 2. Pipeline principal ──
 echo "▶ Ejecutando pipeline AVBOARD..."
-python3 scripts/update_avboard.py
+python3 scripts/update_avboard.py || fallar "El pipeline update_avboard.py terminó con error (no se subió nada)"
 echo ""
 
 # ── 2. Pipeline SIC Perú (sic_tx_pe.js) — si existe el script ──
@@ -75,11 +93,12 @@ git --no-optional-locks commit -m "data: actualización AVBOARD $FECHA" || \
 # ── 6. Push (siempre — para subir commits locales aunque no haya uno nuevo) ──
 echo ""
 echo "▶ Subiendo a GitHub..."
-git --no-optional-locks push origin main
+git --no-optional-locks push origin main || fallar "git push falló (revisa conexión/llave SSH). Los datos quedaron procesados en tu Mac"
 
 echo ""
 echo "=================================================="
 echo "  ✅ Dashboard actualizado correctamente"
 echo "  ⏱  GitHub Pages se refresca en ~1 minuto"
+osascript -e 'display notification "Dashboard subido a GitHub" with title "AVBOARD ✅"' 2>/dev/null || true
 echo "=================================================="
 echo ""

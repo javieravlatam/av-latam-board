@@ -25,3 +25,6 @@ versions/logs/
 pipeline/raw_registry.json
 pipeline/canonical/*.parquet
 pipeline/canonical/*.csv
+
+# Registro local de la última corrida del Automator
+logs/automator_ultima_corrida.txt

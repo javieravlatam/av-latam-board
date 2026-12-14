@@ -21,6 +21,7 @@ Reglas:
   - Valida sintaxis JS antes de escribir
 """
 
+from __future__ import annotations  # compatibilidad con Python < 3.10 (anotaciones 'X | None')
 import os, sys, re, json, glob, subprocess, textwrap, math, unicodedata
 from datetime import datetime, date
 from pathlib import Path
